@@ -682,18 +682,21 @@ const datalistPrivate = document.getElementById("elenco-private");
 const errorePrivate = document.getElementById("errore-private");
 const iconaLucchetto = document.getElementById("icona-lucchetto");
 
-Object.keys(archivioPrivate).forEach((nome) => {
-  const opt = document.createElement("option");
-  opt.value = nome;
-  datalistPrivate.appendChild(opt);
-});
-
 function sbloccaPrivate() {
   if (areaSbloccata) return true;
   const pwd = prompt("🔒 Area Riservata — Inserisci la password:");
   if (pwd === PASSWORD_PRIVATE) {
     areaSbloccata = true;
-    iconaLucchetto.textContent = "🔓"; // Cambia il lucchetto da chiuso ad aperto
+    iconaLucchetto.textContent = "🔓"; // Apre il lucchetto
+    
+    // Popola i suggerimenti SOLO ORA che la password è stata inserita
+    datalistPrivate.innerHTML = "";
+    Object.keys(archivioPrivate).forEach((nome) => {
+      const opt = document.createElement("option");
+      opt.value = nome;
+      datalistPrivate.appendChild(opt);
+    });
+    
     return true;
   } else if (pwd !== null) {
     alert("Password errata.");
@@ -701,9 +704,17 @@ function sbloccaPrivate() {
   return false;
 }
 
+// Chiede subito la password anche se qualcuno clicca nella casella di testo
+inputPrivate.addEventListener("focus", () => {
+  if (!areaSbloccata) {
+    inputPrivate.blur();
+    sbloccaPrivate();
+  }
+});
+
+// Gestisce l'apertura della sottocartella o del PDF quando premi "Accedi"
 formPrivate.addEventListener("submit", (e) => {
   e.preventDefault();
-  // Chiede prima la password cliccando sul lucchetto o invio
   if (!sbloccaPrivate()) return;
 
   const digitato = inputPrivate.value.trim().toLowerCase();
