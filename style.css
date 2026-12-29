@@ -1,0 +1,284 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #f4f6f8;
+  color: #1c1e21;
+  
+  /* Dispone presentazione e ricerca in colonna, centrati */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* --- INTESTAZIONE PROFILO --- */
+.profile-header {
+  background: #ffffff;
+  width: 100%;
+  max-width: 460px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  
+  /* Affianca foto e testo */
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #0066cc;
+}
+
+.profile-info h1 {
+  font-size: 1.25rem;
+  margin-bottom: 2px;
+}
+
+.profile-info p {
+  color: #666666;
+  font-size: 0.9rem;
+}
+
+/* --- PANNELLO RICERCA --- */
+.search-panel {
+  background: #ffffff;
+  width: 100%;
+  max-width: 460px;
+  padding: 36px 32px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.search-panel h2 {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.search-panel p {
+  color: #666;
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 1rem;
+  border: 2px solid #e0e4e8;
+  border-radius: 8px;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: #0066cc;
+}
+
+.btn {
+  background-color: #0066cc;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #0052a3;
+}
+
+.errore {
+  color: #d93025 !important;
+  font-size: 0.85rem !important;
+  margin-top: 12px !important;
+  margin-bottom: 0 !important;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --- VISUALIZZATORE --- */
+.viewer {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 17, 21, 0.96);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.titolo-album {
+  position: absolute;
+  top: 22px;
+  left: 30px;
+  color: #ffffff;
+  font-size: 1.3rem;
+  text-transform: capitalize;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  background: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.viewer-content {
+  text-align: center;
+}
+
+#foto-display {
+  max-width: 85vw;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.contatore {
+  color: #cccccc;
+  margin-top: 12px;
+  font-size: 0.95rem;
+}
+
+.controls {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.nav-btn {
+  background-color: #0066cc;
+  color: #ffffff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-btn:hover {
+  background-color: #0052a3;
+}
+
+.btn-play {
+  background-color: #2e7d32;
+}
+
+.btn-play:hover {
+  background-color: #1b5e20;
+}
+
+.panels-wrapper {
+  display: flex;
+  flex-wrap: wrap; /* Su smartphone li mette uno sotto l'altro automaticamente */
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 944px;
+}
+
+.profile-header {
+  max-width: 944px; /* Allinea l'intestazione alla larghezza totale dei due box */
+}
+
+.btn-pdf {
+  background-color: #2e7d32;
+}
+
+.btn-pdf:hover {
+  background-color: #1b5e20;
+}
+
+.pdf-frame {
+  width: 88vw;
+  height: 78vh;
+  border: none;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+/* --- STILE CORNICE PER I FASCICOLI FOTOGRAFICI --- */
+.panel-foto {
+  border: 10px solid #2c3036; /* Cornice esterna scura */
+  outline: 2px solid #d0d7de; /* Filetto interno tipo passepartout */
+  outline-offset: -14px;
+  border-radius: 6px; /* Angoli più netti da quadro */
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+/* Cornice anche attorno alla foto aperta nel visualizzatore */
+#foto-display {
+  border: 12px solid #ffffff; /* Bordo bianco stile stampa fotografica */
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+  border-radius: 2px;
+  background-color: #ffffff;
+}
+
+/* --- STILE LIBRO / MANUALE PER LE DISPENSE PDF --- */
+.panel-libro {
+  background-color: #fdfbf7; /* Tonalità carta avorio leggera */
+  border-left: 14px solid #1b5e20; /* Dorso rilegato a sinistra */
+  border-top: 1px solid #e2ddd5;
+  border-bottom: 1px solid #e2ddd5;
+  /* Effetto fogli impilati sul bordo destro */
+  border-right: 6px double #cfc9be;
+  border-radius: 4px 12px 12px 4px;
+  box-shadow: 6px 10px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* --- STILE CASSAFORTE / RISERVATO PER PRIVATE --- */
+.panel-private {
+  background-color: #f8f9fa;
+  border: 2px solid #8b1e1e;
+  /* Bordo rosso scuro */
+  box-shadow: 0 8px 24px rgba(139, 30, 30, 0.08);
+}
+
+.lucchetto-btn {
+  cursor: pointer;
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.lucchetto-btn:hover {
+  transform: scale(1.2);
+}
+
+.btn-private {
+  background-color: #8b1e1e;
+}
+
+.btn-private:hover {
+  background-color: #661414;
+}

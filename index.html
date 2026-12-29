@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merk - Archivio Tecnico</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. PROFILO -->
+  <header class="profile-header">
+    <img src="merk.jpg" alt="Foto profilo" class="avatar">
+    <div class="profile-info">
+      <h1>Merk</h1>
+      <p>Archivio tecnico: fascicoli fotografici e dispense</p>
+    </div>
+  </header>
+
+  <!-- 2. CONTENITORE DOPPIA RICERCA -->
+  <main class="panels-wrapper">
+    
+    <!-- Box Fascicoli Fotografici (Stile Cornice) -->
+    <section class="search-panel panel-foto">
+      <h2>1. Fascicoli Fotografici</h2>
+      <p>Seleziona il livello visivo per individuare la dispensa</p>
+
+      <form id="form-foto" class="search-box">
+        <input type="text" id="input-foto" list="elenco-foto" placeholder="Scegli fascicolo..." autocomplete="off" required>
+        <datalist id="elenco-foto"></datalist>
+        <button type="submit" class="btn">Apri</button>
+      </form>
+      <p id="errore-foto" class="errore hidden">Fascicolo non trovato.</p>
+    </section>
+
+    <!-- Box Dispense PDF (Stile Libro / Blocco) -->
+    <section class="search-panel panel-libro">
+      <h2>2. Dispense Tecniche (PDF)</h2>
+      <p>Consulta il testo corrispondente al fascicolo</p>
+
+      <form id="form-pdf" class="search-box">
+        <input type="text" id="input-pdf" list="elenco-pdf" placeholder="Scegli dispensa..." autocomplete="off" required>
+        <datalist id="elenco-pdf"></datalist>
+        <button type="submit" class="btn btn-pdf">Leggi</button>
+      </form>
+      <p id="errore-pdf" class="errore hidden">Dispensa non trovata.</p>
+    </section>
+
+    <!-- Box 3: Area Private con Lucchetto -->
+    <section class="search-panel panel-private">
+      <h2><span id="icona-lucchetto" class="lucchetto-btn" onclick="sbloccaPrivate()" title="Clicca per sbloccare">🔒</span>
+        3. Private</h2>
+      <p>Documentazione riservata protetta da password</p>
+    
+      <form id="form-private" class="search-box">
+        <input type="text" id="input-private" list="elenco-private" placeholder="Cartella riservata..." autocomplete="off"
+          required>
+        <datalist id="elenco-private"></datalist>
+        <button type="submit" class="btn btn-private">Accedi</button>
+      </form>
+      <p id="errore-private" class="errore hidden">Elemento riservato non trovato.</p>
+    </section>
+
+  </main>
+
+  <!-- 3. VISUALIZZATORE UNICO (FOTO + PDF) -->
+  <div id="viewer" class="viewer hidden">
+    <h2 id="titolo-album" class="titolo-album">Titolo</h2>
+    <button class="close-btn" onclick="chiudiViewer()">✕ Chiudi</button>
+    
+    <div class="viewer-content">
+      <img id="foto-display" src="" alt="Foto album">
+      <iframe id="pdf-display" class="pdf-frame hidden" src=""></iframe>
+      <p id="contatore" class="contatore">1 / 1</p>
+    </div>
+
+    <div id="controlli-foto" class="controls">
+      <button class="nav-btn" onclick="indietro()">&lt;&lt; Indietro</button>
+      <button id="btn-play" class="nav-btn btn-play" onclick="toggleSlideshow()">▶ Play</button>
+      <button class="nav-btn" onclick="avanti()">Avanti &gt;&gt;</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
