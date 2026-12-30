@@ -42,9 +42,6 @@ const archivioFoto = {
     "raccolta/Vacanze/IMG20240809103638.jpg"
   ],
   "Ylenia": [
-    "raccolta/Ylenia/.trashed-1694334307-IMG-20230805-WA0001.jpg",
-    "raccolta/Ylenia/.trashed-1694334307-IMG-20230810-WA0002.jpg",
-    "raccolta/Ylenia/.trashed-1694334307-IMG-20230810-WA0003.jpg",
     "raccolta/Ylenia/IMG-20171031-WA0006.jpg",
     "raccolta/Ylenia/IMG-20190926-WA0002%20%282%29.jpg",
     "raccolta/Ylenia/IMG-20191021-WA0001.jpg",
