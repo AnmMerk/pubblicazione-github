@@ -59,9 +59,7 @@
         <button type="submit" class="btn btn-private">Accedi</button>
       </form>
       <p id="errore-private" class="errore hidden">Elemento riservato non trovato.</p>
-    </section>
-
-  </main>
+    </section> 
 
   <!-- 3. VISUALIZZATORE UNICO (FOTO + PDF) -->
   <div id="viewer" class="viewer hidden">
@@ -80,6 +78,21 @@
       <button class="nav-btn" onclick="avanti()">Avanti &gt;&gt;</button>
     </div>
   </div>
+
+  <!-- Box 4: Screenshot Sviluppo & Produzione (PNG) -->
+  <section class="search-panel panel-produzione">
+    <h2>4. Sviluppo &amp; Produzione</h2>
+    <p>Screenshot dei pannelli: lancio, gestione e controllo</p>
+  
+    <form id="form-prod" class="search-box">
+      <input type="text" id="input-prod" list="elenco-prod" placeholder="Scegli modulo..." autocomplete="off" required>
+      <datalist id="elenco-prod"></datalist>
+      <button type="submit" class="btn btn-prod">Esplora</button>
+    </form>
+    <p id="errore-prod" class="errore hidden">Modulo non trovato.</p>
+  </section>
+
+  </main>
 
   <script src="script.js"></script>
 </body>

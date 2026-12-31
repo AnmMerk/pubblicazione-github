@@ -213,7 +213,6 @@ const archivioPrivate = {
     "contenuto": [
       "private/Martine/825B87BD-B1D4-4EB1-A150-90D7CECC3B78.png",
       "private/Martine/971844DF-2563-4E0D-8772-7E1342B4A323.png",
-      "private/Martine/DE%CC%81PARTEMENT%20DU%20COMMISSARIAT%20CENTRE%20VILLE%20-%20REIMS.jpg",
       "private/Martine/IMG-20260606-WA0000.jpg",
       "private/Martine/IMG-20260801-WA0001.jpg",
       "private/Martine/IMG-20260801-WA0002.jpg",
@@ -386,7 +385,6 @@ const archivioPrivate = {
       "private/Martine/IMG_1314.jpeg",
       "private/Martine/IMG_20260921_101629_1~2.jpg",
       "private/Martine/IMG_20260921_101629~2.jpg",
-      "private/Martine/IMG_20261209_115016.jpg",
       "private/Martine/IMG_4649.jpeg",
       "private/Martine/IMG_4650.jpeg",
       "private/Martine/IMG_5032.jpeg",
@@ -399,7 +397,6 @@ const archivioPrivate = {
       "private/Martine/Image_20260607_064217_731.jpeg",
       "private/Martine/R_LVE%20DE%20DPENS_ACCORDS_%2808_09_26%29.PNG",
       "private/Martine/foto%20%281%29.jpg",
-      "private/Martine/foto%20%281%29.png",
       "private/Martine/foto%20%2810%29.jpeg",
       "private/Martine/foto%20%2810%29.jpg",
       "private/Martine/foto%20%2811%29.jpeg",
@@ -408,7 +405,6 @@ const archivioPrivate = {
       "private/Martine/foto%20%2813%29.jpg",
       "private/Martine/foto%20%2814%29.jpeg",
       "private/Martine/foto%20%2814%29.jpg",
-      "private/Martine/foto%20%2815%29.jpeg",
       "private/Martine/foto%20%2815%29.jpg",
       "private/Martine/foto%20%2816%29.jpeg",
       "private/Martine/foto%20%2816%29.jpg",
@@ -463,7 +459,6 @@ const archivioPrivate = {
       "private/Martine/foto%20%2853%29.jpg",
       "private/Martine/foto%20%2854%29.jpg",
       "private/Martine/foto%20%2855%29.jpg",
-      "private/Martine/foto%20%2856%29.jpg",
       "private/Martine/foto%20%2857%29.jpg",
       "private/Martine/foto%20%2858%29.jpg",
       "private/Martine/foto%20%286%29.jpeg",
@@ -491,7 +486,6 @@ const archivioPrivate = {
       "private/Martine/foto%20%2885%29.jpg",
       "private/Martine/foto%20%2886%29.jpg",
       "private/Martine/foto%20%2887%29.jpg",
-      "private/Martine/foto%20%2888%29.jpg",
       "private/Martine/foto%20%2889%29.jpg",
       "private/Martine/foto%20%289%29.jpeg",
       "private/Martine/foto%20%289%29.jpg",
@@ -547,8 +541,24 @@ const archivioPrivate = {
     ]
   }
 };
+const archivioProduzione = {
+  "slide": [
+    "produzione/slide/Screenshot%202026-12-30%20150608.png",
+    "produzione/slide/Screenshot%202026-12-30%20151343.png",
+    "produzione/slide/Screenshot%202026-12-30%20151545.png",
+    "produzione/slide/Screenshot%202026-12-30%20153006.png",
+    "produzione/slide/Screenshot%202026-12-30%20153047.png",
+    "produzione/slide/Screenshot%202026-12-30%20153147.png",
+    "produzione/slide/Screenshot%202026-12-30%20153311.png",
+    "produzione/slide/Screenshot%202026-12-30%20153415.png",
+    "produzione/slide/Screenshot%202026-12-30%20153544.png",
+    "produzione/slide/Screenshot%202026-12-30%20153625.png",
+    "produzione/slide/Screenshot%202026-12-30%20153801.png",
+    "produzione/slide/Screenshot%202026-12-30%20154437.png",
+    "produzione/slide/Screenshot%202026-12-30%20160124.png"
+  ]
+};
 
-// IMPOSTA QUI LA TUA PASSWORD PER L'AREA RISERVATA
 const PASSWORD_PRIVATE = "Martine@1982"; 
 
 let listaImmagini = [];
@@ -583,15 +593,40 @@ formFoto.addEventListener("submit", (e) => {
   const chiave = Object.keys(archivioFoto).find((k) => k.toLowerCase() === digitato);
   if (chiave) {
     erroreFoto.classList.add("hidden");
-    apriAlbum(chiave, archivioFoto[chiave]);
+    apriAlbum("Fascicolo", chiave, archivioFoto[chiave]);
   } else {
     erroreFoto.classList.remove("hidden");
   }
 });
 
-function apriAlbum(nomeAlbum, lista) {
+// --- 4. SCREENSHOT SVILUPPO & PRODUZIONE ---
+const formProd = document.getElementById("form-prod");
+const inputProd = document.getElementById("input-prod");
+const datalistProd = document.getElementById("elenco-prod");
+const erroreProd = document.getElementById("errore-prod");
+
+Object.keys(archivioProduzione).forEach((nome) => {
+  const opt = document.createElement("option");
+  opt.value = nome;
+  datalistProd.appendChild(opt);
+});
+
+formProd.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const digitato = inputProd.value.trim().toLowerCase();
+  const chiave = Object.keys(archivioProduzione).find((k) => k.toLowerCase() === digitato);
+  if (chiave) {
+    erroreProd.classList.add("hidden");
+    apriAlbum("Modulo", chiave, archivioProduzione[chiave]);
+  } else {
+    erroreProd.classList.remove("hidden");
+  }
+});
+
+// Funzione condivisa per aprire qualsiasi galleria (Foto, Private o Produzione)
+function apriAlbum(etichetta, nomeAlbum, lista) {
   listaImmagini = lista;
-  titoloAlbum.textContent = "Fascicolo: " + nomeAlbum.replace(/[_-]/g, " ");
+  titoloAlbum.textContent = etichetta + ": " + nomeAlbum.replace(/[_-]/g, " ");
   fotoAttiva = 0;
   
   pdfDisplay.classList.add("hidden");
@@ -686,16 +721,13 @@ function sbloccaPrivate() {
   const pwd = prompt("🔒 Area Riservata — Inserisci la password:");
   if (pwd === PASSWORD_PRIVATE) {
     areaSbloccata = true;
-    iconaLucchetto.textContent = "🔓"; // Apre il lucchetto
-    
-    // Popola i suggerimenti SOLO ORA che la password è stata inserita
+    iconaLucchetto.textContent = "🔓";
     datalistPrivate.innerHTML = "";
     Object.keys(archivioPrivate).forEach((nome) => {
       const opt = document.createElement("option");
       opt.value = nome;
       datalistPrivate.appendChild(opt);
     });
-    
     return true;
   } else if (pwd !== null) {
     alert("Password errata.");
@@ -703,7 +735,6 @@ function sbloccaPrivate() {
   return false;
 }
 
-// Chiede subito la password anche se qualcuno clicca nella casella di testo
 inputPrivate.addEventListener("focus", () => {
   if (!areaSbloccata) {
     inputPrivate.blur();
@@ -711,7 +742,6 @@ inputPrivate.addEventListener("focus", () => {
   }
 });
 
-// Gestisce l'apertura della sottocartella o del PDF quando premi "Accedi"
 formPrivate.addEventListener("submit", (e) => {
   e.preventDefault();
   if (!sbloccaPrivate()) return;
@@ -723,7 +753,7 @@ formPrivate.addEventListener("submit", (e) => {
     errorePrivate.classList.add("hidden");
     const elemento = archivioPrivate[chiave];
     if (elemento.tipo === "foto") {
-      apriAlbum(chiave, elemento.contenuto);
+      apriAlbum("Riservato", chiave, elemento.contenuto);
     } else {
       apriDispensa(chiave, elemento.contenuto);
     }
@@ -739,6 +769,7 @@ function chiudiViewer() {
   inputFoto.value = "";
   inputPdf.value = "";
   inputPrivate.value = "";
+  inputProd.value = "";
 }
 
 // --- CONTROLLI TASTIERA E SWIPE ---
