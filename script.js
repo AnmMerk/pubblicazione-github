@@ -190,17 +190,17 @@ const archivioFoto = {
 const archivioDispense = {
   "2-digital-marketing-glossary (2016_06_11 10_56_20 UTC)": "dispense/2-digital-marketing-glossary%20%282016_06_11%2010_56_20%20UTC%29.pdf",
   "Pagine+da+Antologia+di+Spoon+River+interno": "dispense/Pagine%2Bda%2BAntologia%2Bdi%2BSpoon%2BRiver%2Binterno.pdf",
-  "manuale_autoradio_android20210812_18154073": "dispense/manuale_autoradio_android20210812_18154073.pdf",
-  "slide_1": "dispense/slide_1.pdf",
-  "slide_2": "dispense/slide_2.pdf"
+  "manuale_autoradio_android20210812_18154073": "dispense/manuale_autoradio_android20210812_18154073.pdf"
 };
 const archivioPrivate = {
   "Laurent": {
     "tipo": "foto",
     "contenuto": [
+      "private/Laurent/Image_20260522_201606_363.jpeg",
       "private/Laurent/Image_20260606_215021_495.jpeg",
       "private/Laurent/Image_20260607_064217_731.jpeg",
       "private/Laurent/PL_Q%20BLTS_%20REIMS%20D17_%20%28%20Laurent%20Lambert%20%29.jpg",
+      "private/Laurent/foto%20%2830%29.jpeg",
       "private/Laurent/foto%20%2833%29.jpg",
       "private/Laurent/foto%20%2851%29.jpg",
       "private/Laurent/foto%20%2859%29.jpg",
@@ -211,7 +211,6 @@ const archivioPrivate = {
   "Martine": {
     "tipo": "foto",
     "contenuto": [
-      "private/Martine/825B87BD-B1D4-4EB1-A150-90D7CECC3B78.png",
       "private/Martine/971844DF-2563-4E0D-8772-7E1342B4A323.png",
       "private/Martine/IMG-20260606-WA0000.jpg",
       "private/Martine/IMG-20260801-WA0001.jpg",
@@ -378,24 +377,19 @@ const archivioPrivate = {
       "private/Martine/IMG-20261208-WA0003.jpg",
       "private/Martine/IMG-20261209-WA0002.jpg",
       "private/Martine/IMG-20261209-WA0004.jpg",
-      "private/Martine/IMG-20261218-WA0005.jpg",
       "private/Martine/IMG20260523093151.jpg",
       "private/Martine/IMG20260621171454_BURST000_COVER.jpg",
       "private/Martine/IMG20261110160544.jpg",
-      "private/Martine/IMG_1314.jpeg",
       "private/Martine/IMG_20260921_101629_1~2.jpg",
-      "private/Martine/IMG_20260921_101629~2.jpg",
-      "private/Martine/IMG_4649.jpeg",
-      "private/Martine/IMG_4650.jpeg",
       "private/Martine/IMG_5032.jpeg",
       "private/Martine/IMG_5033.jpeg",
       "private/Martine/IMG_5208.jpeg",
+      "private/Martine/IMG_5630.jpeg",
+      "private/Martine/IMG_5631.jpeg",
+      "private/Martine/IMG_5687.jpeg",
+      "private/Martine/IMG_7444.jpeg",
       "private/Martine/Image_20260405_030552.jpeg",
       "private/Martine/Image_20260502_225229_823.jpeg",
-      "private/Martine/Image_20260522_201606_363.jpeg",
-      "private/Martine/Image_20260606_215021_495.jpeg",
-      "private/Martine/Image_20260607_064217_731.jpeg",
-      "private/Martine/R_LVE%20DE%20DPENS_ACCORDS_%2808_09_26%29.PNG",
       "private/Martine/foto%20%281%29.jpg",
       "private/Martine/foto%20%2810%29.jpeg",
       "private/Martine/foto%20%2810%29.jpg",
@@ -403,7 +397,6 @@ const archivioPrivate = {
       "private/Martine/foto%20%2812%29.jpeg",
       "private/Martine/foto%20%2813%29.jpeg",
       "private/Martine/foto%20%2813%29.jpg",
-      "private/Martine/foto%20%2814%29.jpeg",
       "private/Martine/foto%20%2814%29.jpg",
       "private/Martine/foto%20%2815%29.jpg",
       "private/Martine/foto%20%2816%29.jpeg",
@@ -434,7 +427,6 @@ const archivioPrivate = {
       "private/Martine/foto%20%2828%29.jpg",
       "private/Martine/foto%20%283%29.jpeg",
       "private/Martine/foto%20%283%29.jpg",
-      "private/Martine/foto%20%2830%29.jpeg",
       "private/Martine/foto%20%2831%29.jpg",
       "private/Martine/foto%20%2832%29.jpg",
       "private/Martine/foto%20%2834%29.jpg",
@@ -493,6 +485,18 @@ const archivioPrivate = {
       "private/Martine/msgId1797444406106.jpg"
     ]
   },
+  "Mireille": {
+    "tipo": "foto",
+    "contenuto": [
+      "private/Mireille/825B87BD-B1D4-4EB1-A150-90D7CECC3B78.png",
+      "private/Mireille/9B45C8CC-E77C-4636-A3E6-A298D4BA975F.png",
+      "private/Mireille/DE%CC%81PARTEMENT%20DU%20COMMISSARIAT%20CENTRE%20VILLE%20-%20REIMS.jpg",
+      "private/Mireille/IMG_1314.jpeg",
+      "private/Mireille/IMG_4649.jpeg",
+      "private/Mireille/IMG_5690.jpeg",
+      "private/Mireille/R_LVE%20DE%20DPENS_ACCORDS_%2808_09_26%29.PNG"
+    ]
+  },
   "fascicolo": {
     "tipo": "foto",
     "contenuto": [
@@ -542,6 +546,9 @@ const archivioPrivate = {
   }
 };
 const archivioProduzione = {
+  "descrizione": [
+    "produzione/descrizione/presentazione.pdf"
+  ],
   "slide": [
     "produzione/slide/Screenshot%202026-12-30%20150608.png",
     "produzione/slide/Screenshot%202026-12-30%20151343.png",
